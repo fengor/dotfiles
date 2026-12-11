@@ -55,9 +55,14 @@ alias ls='exa --color --icons auto'
 alias vim='nvim'
 alias c='clear'
 alias k='kubectl'
+export KUBECONFIG=$(ls -d ~/.kube/configs/*.yaml 2>/dev/null | tr '\n' ':' | sed 's/:$//')
+alias kctx='kubectl config use-context'
+alias kctxs='kubectl config get-contexts'
+alias kns='kubectl config set-context --current --namespace'
 alias ai_credits="powershell.exe -c Start-Process 'https://github.com/settings/copilot/features'"
 alias r_np="open_inprivate $RANCHER_NONPROD"
 alias r_p="open_inprivate $RANCHER_PROD"
+alias pr="gh pr create -f"
 
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
